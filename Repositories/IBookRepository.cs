@@ -6,12 +6,12 @@ namespace LibraryCatalogDapper.Repositories
     {
         Task<IEnumerable<Book>> GetAllAsync();
 
-        Task<Book?> GetByIdAsync(Guid id);
+        Task<Book?> GetByIdAsync(int id);
 
         Task CreateAsync(Book book);
 
         Task UpdateAsync(Book book);
 
-        Task DeleteAsync(Guid id);
+        Task DeleteAsync(int id);
     }
 }

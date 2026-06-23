@@ -16,12 +16,20 @@ public class BookRepository : IBookRepository
     public async Task<IEnumerable<Book>> GetAllAsync()
     {
         using var connection = new SqliteConnection(_connectionString);
-        var sql = "SELECT * FROM Books";
+
+        const string sql = """
+        SELECT
+            Id,
+            Title,
+            Author,
+            PublicationYear
+        FROM Books;
+        """;
 
         return await connection.QueryAsync<Book>(sql);
     }
 
-    public async Task<Book?> GetByIdAsync(Guid id)
+    public async Task<Book?> GetByIdAsync(int id)
     {
         using var connection = new SqliteConnection(_connectionString);
         return await connection.QueryFirstOrDefaultAsync<Book>(
@@ -32,11 +40,9 @@ public class BookRepository : IBookRepository
     {
         using var connection = new SqliteConnection(_connectionString);
 
-        book.Id = Guid.NewGuid();
-
         var sql = """
-            INSERT INTO Books (Id, Title, Author, PublicationYear)
-            VALUES (@Id, @Title, @Author, @PublicationYear)
+            INSERT INTO Books ( Title, Author, PublicationYear)
+            VALUES ( @Title, @Author, @PublicationYear)
         """;
 
         await connection.ExecuteAsync(sql, book);
@@ -54,7 +60,7 @@ public class BookRepository : IBookRepository
         await connection.ExecuteAsync(sql, book);
     }
 
-    public async Task DeleteAsync(Guid id)
+    public async Task DeleteAsync(int id)
     {
         using var connection = new SqliteConnection(_connectionString);
         await connection.ExecuteAsync("DELETE FROM Books WHERE Id = @Id", new { Id = id });

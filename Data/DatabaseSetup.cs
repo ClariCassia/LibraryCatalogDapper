@@ -10,12 +10,12 @@ namespace LibraryCatalogDapper.Data
             using var connection = new SqliteConnection(connectionString);
 
             var sql = @"
-                CREATE TABLE IF NOT EXISTS Livros
+                CREATE TABLE IF NOT EXISTS Books
                 (
-                    Id TEXT PRIMARY KEY,
-                    Titulo TEXT NOT NULL,
-                    Autor TEXT NOT NULL,
-                    AnoPublicacao INTEGER NOT NULL
+                   Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    Title TEXT NOT NULL,
+                    Author TEXT NOT NULL,
+                    PublicationYear INTEGER NOT NULL
                 );
             ";
 
